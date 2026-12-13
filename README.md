@@ -131,6 +131,37 @@ Les travaux déjà réalisés comprennent :
 
 Les fonctionnalités métier, la gestion réelle des données et le backend restent à développer.
 
+## Organisation du travail avec Git et GitHub
+
+Chaque fonctionnalité doit être développée sur une branche dédiée.
+
+Convention de nommage
+
+Toutes les branches de développement utilisent le préfixe feature/, suivi du nom de la fonctionnalité.
+
+```Exemples :
+
+feature/login
+feature/register
+feature/home
+feature/navigation
+```
+Déroulement du travail
+
+Créer une branche pour la fonctionnalité à développer.
+
+Développer et tester la fonctionnalité.
+
+Envoyer la branche sur GitHub.
+
+Ouvrir une Pull Request vers main.
+
+Après examen et accord de l'équipe, fusionner la Pull Request dans main.
+
+Important : aucune fonctionnalité ne doit être fusionnée dans main sans l'accord de l'équipe.
+
+
+
 ## 8. Équipe
 
 Projet réalisé dans le cadre d'un travail collaboratif par une équipe de cinq étudiants.
