@@ -13,10 +13,25 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.tikeo.ui.theme.TikeoTheme
 
+//test
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
+import android.util.Log
+import com.example.tikeo.data.SupabaseManager
+import io.github.jan.supabase.auth.auth
+
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        lifecycleScope.launch {
+            try {
+                SupabaseManager.client.auth.retrieveUserForCurrentSession()
+                Log.d("TIKEO", "Connexion Supabase réussie")
+            } catch (e: Exception) {
+                Log.e("TIKEO", "Erreur Supabase : ${e.message}")
+            }
+        }
         setContent {
             TikeoTheme {
                 TikeoApp()
