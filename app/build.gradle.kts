@@ -54,6 +54,11 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
     implementation(libs.androidx.navigation.compose)
 
+    // l'icone de notification
+    implementation("androidx.compose.material:material-icons-extended")
+    //l'icone de retour
+    implementation("androidx.compose.material:material-icons-extended")
+
 //    supabase
 // Supabase
     implementation(platform(libs.supabase.bom))

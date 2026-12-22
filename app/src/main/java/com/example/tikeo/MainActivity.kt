@@ -17,7 +17,10 @@ import com.example.tikeo.ui.theme.TikeoTheme
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
 import android.util.Log
+import androidx.navigation.compose.rememberNavController
 import com.example.tikeo.data.SupabaseManager
+import com.example.tikeo.ui.components.bottomBarNav
+import com.example.tikeo.ui.components.bottomTopBarTikeo
 import io.github.jan.supabase.auth.auth
 
 class MainActivity : ComponentActivity() {
@@ -49,10 +52,28 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
     )
 }
 
-@Preview(showBackground = true)
+@Preview(showBackground = true,backgroundColor = 0xFFFFFFFF)
 @Composable
-fun GreetingPreview() {
+fun bottomTopBarTikeoPreview() {
     TikeoTheme {
-        Greeting("Android")
+        bottomTopBarTikeo(
+            texte = "Evenement",
+            nom = "youmbi",
+            prenom = "desire",
+            afficherRetour = true,
+            onBackClick = {}
+        )
+    }
+}
+
+@Preview(showBackground = true, backgroundColor = 0xFFFFFFFF)
+@Composable
+fun bottomBarNavTikeoPreview() {
+    TikeoTheme {
+        val navController = rememberNavController()
+
+        bottomBarNav(
+            navController = navController
+        )
     }
 }
