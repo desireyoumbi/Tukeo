@@ -13,9 +13,10 @@ return new class extends Migration
 
             // Informations du compte
             $table->string('name');
+            $table->string('prenom');
             $table->string('email')->unique();
-            $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+            $table->string('matricule')->nullable();
 
             // Lien avec la liste officielle des étudiants
             // Un administrateur peut ne pas être lié à un étudiant.
