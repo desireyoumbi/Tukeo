@@ -38,7 +38,7 @@ fun bottomTopBarTikeo(
     afficherNotification: Boolean = true,
     afficherProfil: Boolean = true
 ){
-    val initiales = "${nom.first()}${prenom.first()}".uppercase()
+    val initiales = "${nom.firstOrNull() ?: ""}${prenom.firstOrNull() ?: ""}".uppercase()
     Row(
         modifier = Modifier.fillMaxWidth().height(80.dp).padding(10.dp,0.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
