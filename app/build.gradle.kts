@@ -54,6 +54,7 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
     implementation(libs.androidx.navigation.compose)
 
+
     // l'icone de notification
     implementation("androidx.compose.material:material-icons-extended")
     //l'icone de retour
@@ -67,4 +68,8 @@ dependencies {
 
 // Ktor
     implementation(libs.ktor.client.android)
+
+    // Communication avec l'API Laravel
+    implementation(libs.retrofit)
+    implementation(libs.retrofit.gson)
 }
