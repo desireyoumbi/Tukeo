@@ -11,6 +11,8 @@ val PrimaryDark = Color(0xFF1D56D8)
 // Background and surfaces
 val AppBackground = Color(0xFFF4F7FF)
 val SurfaceWhite = Color(0xFFFFFFFF)
+val violet = Color(0xFF4F46A5)
+val vertClair = Color(0xFF14683F)
 
 // Text
 val TextPrimary = Color(0xFF0F172A)

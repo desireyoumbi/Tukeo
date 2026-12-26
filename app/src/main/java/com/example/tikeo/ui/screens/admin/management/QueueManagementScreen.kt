@@ -1,6 +1,6 @@
 package com.example.tikeo.ui.screens.admin.management
 
-import android.R
+import com.example.tikeo.R
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -34,9 +34,14 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.graphics.Color
 
 import androidx.compose.material3.*
+import androidx.compose.material3.ButtonDefaults.buttonColors
+import androidx.compose.material3.CardDefaults.cardColors
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.sp
+import com.example.tikeo.ui.screens.admin.sessions.BoiteIcone
 import com.example.tikeo.ui.theme.BleuFonce
 import com.example.tikeo.ui.theme.PrimaryDark
+import com.example.tikeo.ui.theme.vertClair
 
 // La page complète : barres communes + contenu
 @Composable
@@ -68,7 +73,7 @@ fun NouvelleSessionPage(navController: NavHostController) {
 // Bloc avec les boutons − et +
 @Composable
 fun TailleDesLots(taille: Int, onMoins: () -> Unit, onPlus: () -> Unit) {
-    Card(modifier = Modifier.fillMaxWidth()) {
+    Card(modifier = Modifier.fillMaxWidth(), colors = cardColors(containerColor = Color.White )) {
         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
             Text("Taille des lots", Modifier.weight(1f))
             OutlinedButton(
@@ -129,8 +134,10 @@ fun NouvelleSessionScreen(modifier: Modifier = Modifier) {
         Text("Lot 1 : tickets 1 à $taille · Lot 2 : tickets ${taille + 1} à ${taille * 2}")
 
         // 5. Liste des étudiants
-        Card(modifier = Modifier.fillMaxWidth()) {
+        Card(modifier = Modifier.fillMaxWidth(), colors = cardColors(containerColor = Color.White )) {
             Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                BoiteIcone(R.drawable.ic_task, vertClair)
+                Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
                     Text("Liste des étudiants")
                     Text("etudiants_releves.csv · $etudiants étudiants")
@@ -146,7 +153,7 @@ fun NouvelleSessionScreen(modifier: Modifier = Modifier) {
         // 6. Résumé
         Surface(color = MaterialTheme.colorScheme.primaryContainer) {
             Text(
-                "$etudiants étudiants répartis en $lots lot(s) de $taille maximum.",
+                "$etudiants étudiants répartis en $lots lot(s) de $taille maximum. Ils seront notifiés dès que ça sera programmé.",
                 modifier = Modifier.padding(16.dp)
             )
         }
@@ -155,9 +162,10 @@ fun NouvelleSessionScreen(modifier: Modifier = Modifier) {
         Button(
             onClick = { /* plus tard : enregistrer la session */ },
             modifier = Modifier.fillMaxWidth(),
+            colors = buttonColors(containerColor = Color(0xFF14214D)),
             shape = RoundedCornerShape(8.dp)
         ) {
-            Text("Programmer la session")
+            Text("Programmer la session", fontSize = 20.sp)
         }
     }
 }
@@ -196,8 +204,9 @@ fun Liste(
     Column(modifier) {
         Text(titre)
         Box {
-            OutlinedButton(onClick = { ouverte = true },
+            Button(onClick = { ouverte = true },
                 modifier = Modifier.fillMaxWidth(),
+                colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = Color.DarkGray),
                 shape = RoundedCornerShape(8.dp)){
                 Text("$valeur  ▾")
             }

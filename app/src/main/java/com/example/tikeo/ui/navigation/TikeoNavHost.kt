@@ -1,10 +1,12 @@
 package com.example.tikeo.ui.navigation
 
+import com.example.tikeo.ui.screens.student.account.NotificationsPage
 import androidx.compose.runtime.Composable
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.example.tikeo.ui.screens.admin.management.NouvelleSessionPage
+
+
 /*import com.example.tikeo.ui.screens.welcome.WelcomeScreen
 import com.example.tikeo.ui.screens.auth.LoginScreen
 import com.example.tikeo.ui.screens.auth.RegisterScreen*/
@@ -17,7 +19,7 @@ fun TikeoNavHost() {
 //declarer les destinations de navigation
     NavHost(
         navController = navController,
-        startDestination = "NouvelleSessionPage" //remettre welcome
+        startDestination = "tableau" //remettre welcome
     ){/*
         composable("welcome") {
             WelcomeScreen(
@@ -51,8 +53,8 @@ fun TikeoNavHost() {
                 }
             )
         }*/
-        composable("NouvelleSessionPage") {
-            NouvelleSessionPage(navController)
+        composable("tableau") {
+            NotificationsPage(navController)
         }
     }
 
