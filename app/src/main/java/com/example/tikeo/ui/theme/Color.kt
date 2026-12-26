@@ -5,6 +5,7 @@ import androidx.compose.ui.graphics.Color
 
 // Primary
 val Primary = Color(0xFF2563EB)
+val BleuFonce = Color(0xFF1E2F6E)
 val PrimaryDark = Color(0xFF1D56D8)
 
 // Background and surfaces
