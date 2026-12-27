@@ -27,14 +27,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        lifecycleScope.launch {
-            try {
-                SupabaseManager.client.auth.retrieveUserForCurrentSession()
-                Log.d("TIKEO", "Connexion Supabase réussie")
-            } catch (e: Exception) {
-                Log.e("TIKEO", "Erreur Supabase : ${e.message}")
-            }
-        }
+        
         setContent {
             TikeoTheme {
                 TikeoApp()
