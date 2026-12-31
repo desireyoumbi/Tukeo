@@ -6,7 +6,16 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['numero', 'statut', 'signature_path'])]
+#[Fillable([
+    'user_id',
+    'queue_session_id',
+    'numero',
+    'statut',
+    'signature_path',
+    'appele_at',
+    'scanned_at',
+    'servi_at'
+])]
 class Ticket extends Model
 {
     protected function casts(): array

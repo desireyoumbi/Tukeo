@@ -29,6 +29,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -39,10 +40,14 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.tikeo.R
+import com.example.tikeo.data.repository.AuthRepository
 import com.example.tikeo.ui.theme.BorderColor
 import com.example.tikeo.ui.theme.Primary
 import com.example.tikeo.ui.theme.TextPrimary
 import com.example.tikeo.ui.theme.TextSecondary
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 @Composable
 fun LoginScreen(
@@ -51,6 +56,11 @@ fun LoginScreen(
 ) {
     var identifiant by remember { mutableStateOf("") }
     var motDePasse by remember { mutableStateOf("") }
+
+    var message by remember { mutableStateOf("") }
+
+    val repository = remember { AuthRepository() }
+    val scope = rememberCoroutineScope()
 
     Surface(
         modifier = Modifier.fillMaxSize(),
@@ -182,7 +192,21 @@ fun LoginScreen(
                     Spacer(Modifier.height(8.dp))
 
                     Button(
-                        onClick = { /* connexion : à brancher avec le serveur */ },
+                        onClick = {
+                            scope.launch {
+                                message = "Connexion en cours..."
+
+                                val result = withContext(Dispatchers.IO) {
+                                    repository.login(identifiant, motDePasse)
+                                }
+
+                                message = if (result.isSuccess) {
+                                    "Bienvenue ${result.getOrNull()?.data?.prenom} !"
+                                } else {
+                                    result.exceptionOrNull()?.message ?: "Erreur de connexion"
+                                }
+                            }
+                        },
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(56.dp),
