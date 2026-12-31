@@ -10,7 +10,7 @@ import kotlin.String
 class RegisterRepository {
 
     suspend fun register(
-         nom : String,
+         name : String,
          prenom : String,
          email : String,
          telephone : String,
@@ -20,7 +20,7 @@ class RegisterRepository {
 
         return try {
             val response = RetrofitClient.apiService.register(
-                RegisterRequest(  nom ,prenom , email , telephone , password , matricule)
+                RegisterRequest(  name ,prenom , email , telephone , password , matricule)
             )
 
             if (response.isSuccessful) {

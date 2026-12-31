@@ -2,7 +2,7 @@ package com.example.tikeo.data.model
 
 // donner a transmettre a la base de donnee
 data class RegisterRequest(
-    val nom : String,
+    val name : String,
     val prenom : String,
     val email : String,
     val telephone : String,
